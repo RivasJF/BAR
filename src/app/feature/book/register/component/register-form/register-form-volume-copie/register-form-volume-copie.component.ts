@@ -1,25 +1,18 @@
-import { Component, Input } from '@angular/core';
-import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, input } from '@angular/core';
+import { FieldTree, FormField } from '@angular/forms/signals';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [FormField],
   selector: 'register-form-volume-copie',
   templateUrl: './register-form-volume-copie.component.html'
 })
 export class RegisterFormVolumeCopieComponent {
-  @Input({ required: true }) volume!: FormControl<number | null>;
-  @Input({ required: true }) copies!: FormControl<number | null>;
+  volume = input.required<FieldTree<number | null, string, 'writable'>>();
+  copies = input.required<FieldTree<number, string, 'writable'>>();
 
   setVolumeToNullWhenZero() {
-    if (this.volume.value === 0) {
-      this.volume.setValue(null, { emitEvent: false });
+    if (this.volume()().value() === 0) {
+      this.volume()().value.set(null);
     }
-  }
-
-  validationMessage(control: FormControl<number | null>): string | null {
-    if (control.valid || !control.errors) return null;
-    if (control.errors['min']) return `El valor mínimo es ${control.errors['min'].min}.`;
-    if (control.errors['required']) return 'Este campo es obligatorio.';
-    return 'Valor inválido.';
   }
 }

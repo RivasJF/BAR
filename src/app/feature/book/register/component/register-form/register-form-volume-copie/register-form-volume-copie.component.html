@@ -3,15 +3,15 @@
     <span for="volume">Volumen</span>
     <input
       id="volume"
-      min="0"
       type="number"
-      [formControl]="volume"
+      [formField]="volume()"
       (input)="setVolumeToNullWhenZero()"
       placeholder="Ej. 1"
-      class="h-10 w-full min-w-0 rounded-md border border-zinc-500 bg-zinc-900 px-3 text-white outline-none sm:w-24"
-    >
-    @if (volume.invalid && (volume.dirty || volume.touched)) {
-      <span class="text-xs text-red-400">{{ validationMessage(volume) }}</span>
+      class="h-10 w-full min-w-0 rounded-md border border-zinc-500 bg-zinc-900 px-3 text-white outline-none sm:w-24">
+    @if (volume()().touched() && volume()().invalid()) {
+      @for (error of volume()().errors(); track $index) {
+        <span class="text-xs text-red-400">{{ error.message }}</span>
+      }
     }
   </label>
 
@@ -19,14 +19,14 @@
     <span for="copies">Ejemplares</span>
     <input
       id="copies"
-      min="1"
       type="number"
-      [formControl]="copies"
+      [formField]="copies()"
       placeholder="Ej. 1"
-      class="h-10 w-full min-w-0 rounded-md border border-zinc-500 bg-zinc-900 px-3 text-white outline-none sm:w-24"
-    >
-    @if (copies.invalid && (copies.dirty || copies.touched)) {
-      <span class="text-xs text-red-400">{{ validationMessage(copies) }}</span>
+      class="h-10 w-full min-w-0 rounded-md border border-zinc-500 bg-zinc-900 px-3 text-white outline-none sm:w-24">
+    @if (copies()().touched() && copies()().invalid()) {
+      @for (error of copies()().errors(); track $index) {
+        <span class="text-xs text-red-400">{{ error.message }}</span>
+      }
     }
   </label>
 </div>
