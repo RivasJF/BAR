@@ -34,7 +34,7 @@
         (click)="onRemove.emit(authorIndex)"
         [class.invisible]="authorCount() === 1"
         class="cursor-pointer text-xs text-zinc-400">
-        REMOVE
+        <span class="material-symbols-outlined text-red-500">close</span>
       </button>
     </div>
   }
@@ -43,7 +43,7 @@
     type="button"
     (click)="onAdd.emit()"
     [class.invisible]="authorCount() === MAX_AUTHORS"
-    class="material-symbols-outlined self-center text-xs text-zinc-400">
-    add
+    class="material-symbols-outlined self-center text-xs text-zinc-400 cursor-pointer">
+    <span class="material-symbols-outlined text-green-600">add_circle</span>
   </button>
 </div>

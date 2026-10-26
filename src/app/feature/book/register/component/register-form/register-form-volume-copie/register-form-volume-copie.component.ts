@@ -15,4 +15,28 @@ export class RegisterFormVolumeCopieComponent {
       this.volume()().value.set(null);
     }
   }
+
+  decrementVolume() {
+    const value = this.volume()().value() ?? 0;
+    if (value > 0) {
+      this.volume()().value.set(value === 1 ? null : value - 1);
+    }
+  }
+
+  incrementVolume() {
+    const value = this.volume()().value() ?? 0;
+    this.volume()().value.set(value + 1);
+  }
+
+  decrementCopies() {
+    const value = this.copies()().value();
+    if (value > 1) {
+      this.copies()().value.set(value - 1);
+    }
+  }
+
+  incrementCopies() {
+    this.copies()().value.set(this.copies()().value() + 1);
+  }
+
 }

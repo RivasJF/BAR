@@ -1,6 +1,6 @@
 <form
     [formRoot]="BookForm"
-    class="grid grid-cols-1 gap-x-16 gap-y-6 md:grid-cols-2">
+    class="grid grid-cols-1 gap-x-16 gap-y-6 md:grid-cols-2 ">
 
     <!-- CardNumber -->
   <label class="flex flex-col gap-2 text-sm text-zinc-200">
@@ -66,12 +66,12 @@
   </label>
 
   <!-- DeweyCategoy -->
-  <label class="flex flex-col gap-2 text-sm text-zinc-200 md:max-w-xs">
+  <label class="flex flex-col gap-2 text-sm text-zinc-200 ">
     <span for="deweyCategory">Categoría Dewey</span>
     <select
         id="deweyCategory"
         [formField]="BookForm.deweyCategory"
-        class="h-11 cursor-pointer rounded-md border border-zinc-500 bg-zinc-900 px-3 text-white outline-none transition-colors focus:border-zinc-300 focus:ring-1 focus:ring-zinc-300">
+        class="h-11 cursor-pointer rounded-md border border-zinc-500 bg-zinc-900 px-3 text-black outline-none transition-colors focus:border-zinc-300 focus:ring-1 focus:ring-zinc-300">
             <option value="" class="bg-zinc-900 text-zinc-500">---</option>
         @for(category of categories; track category) {
             <option

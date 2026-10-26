@@ -1,13 +1,29 @@
-<div class="flex flex-col gap-2 text-sm text-zinc-200 sm:flex-row sm:gap-6">
+<div class="grid grid-cols-1 gap-5 text-sm text-zinc-200 sm:grid-cols-2">
   <label class="flex min-w-0 flex-col gap-2">
     <span for="volume">Volumen</span>
-    <input
-      id="volume"
-      type="number"
-      [formField]="volume()"
-      (input)="setVolumeToNullWhenZero()"
-      placeholder="Ej. 1"
-      class="h-10 w-full min-w-0 rounded-md border border-zinc-500 bg-zinc-900 px-3 text-white outline-none sm:w-24">
+    <div class="flex h-11 w-full">
+      <button
+        type="button"
+        aria-label="Disminuir volumen"
+        (click)="decrementVolume()"
+        [disabled]="(volume()().value() ?? 0) === 0"
+        class="w-10 cursor-pointer rounded-l-md bg-sky-500 text-xl font-semibold text-white transition-colors hover:bg-sky-400 disabled:cursor-not-allowed disabled:bg-zinc-400 disabled:text-zinc-200">
+        −
+      </button>
+      <input
+        id="volume"
+        type="number"
+        [formField]="volume()"
+        placeholder="---"
+        class="no-spinner h-full min-w-0 flex-1 border-y border-zinc-500 bg-zinc-900 px-3 text-center text-white outline-none">
+      <button
+        type="button"
+        aria-label="Aumentar volumen"
+        (click)="incrementVolume()"
+        class="w-10 cursor-pointer rounded-r-md bg-sky-500 text-xl font-semibold text-white transition-colors hover:bg-sky-400">
+        +
+      </button>
+    </div>
     @if (volume()().touched() && volume()().invalid()) {
       @for (error of volume()().errors(); track $index) {
         <span class="text-xs text-red-400">{{ error.message }}</span>
@@ -17,12 +33,28 @@
 
   <label class="flex min-w-0 flex-col gap-2">
     <span for="copies">Ejemplares</span>
-    <input
-      id="copies"
-      type="number"
-      [formField]="copies()"
-      placeholder="Ej. 1"
-      class="h-10 w-full min-w-0 rounded-md border border-zinc-500 bg-zinc-900 px-3 text-white outline-none sm:w-24">
+    <div class="flex h-11 w-full">
+      <button
+        type="button"
+        aria-label="Disminuir ejemplares"
+        (click)="decrementCopies()"
+        [disabled]="copies()().value() <= 1"
+        class="w-10 cursor-pointer rounded-l-md bg-sky-500 text-xl font-semibold text-white transition-colors hover:bg-sky-400 disabled:cursor-not-allowed disabled:bg-zinc-400 disabled:text-zinc-200">
+        −
+      </button>
+      <input
+        id="copies"
+        type="number"
+        [formField]="copies()"
+        class="no-spinner h-full min-w-0 flex-1 border-y border-zinc-500 bg-zinc-900 px-3 text-center text-white outline-none">
+      <button
+        type="button"
+        aria-label="Aumentar ejemplares"
+        (click)="incrementCopies()"
+        class="w-10 cursor-pointer rounded-r-md bg-sky-500 text-xl font-semibold text-white transition-colors hover:bg-sky-400">
+        +
+      </button>
+    </div>
     @if (copies()().touched() && copies()().invalid()) {
       @for (error of copies()().errors(); track $index) {
         <span class="text-xs text-red-400">{{ error.message }}</span>
