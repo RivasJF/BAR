@@ -1,118 +1,116 @@
 <form
-    [formRoot]="BookForm"
-    class="grid grid-cols-1 gap-x-16 gap-y-6 md:grid-cols-2 ">
+  [formRoot]="BookForm"
+  class="grid grid-cols-1 gap-x-16 gap-y-6 md:grid-cols-2">
 
-    <!-- CardNumber -->
+  <!-- CardNumber -->
   <label class="flex flex-col gap-2 text-sm text-zinc-200">
-    <span
-        for="cardNumber"
-    >Número de Tarjeta</span>
+    <span for="cardNumber">Número de Tarjeta</span>
     <input
-        id="cardNumber"
-        placeholder="Ej. 497932"
-        type="number"
-        [formField]="BookForm.cardNumber"
-        class="no-spinner h-11 rounded-md border border-zinc-500 bg-zinc-900 px-3 text-white outline-none transition-colors placeholder:text-zinc-500 focus:border-zinc-300 focus:ring-1 focus:ring-zinc-300">
-            @if(BookForm.cardNumber().touched() && BookForm.cardNumber().invalid()){
-                @for(error of BookForm.cardNumber().errors(); track $index) {
-                    <span class="text-xs text-red-400">{{ error.message }}</span>
-                }
-            }
+      id="cardNumber"
+      placeholder="Ej. 497932"
+      type="number"
+      [formField]="BookForm.cardNumber"
+      class="no-spinner h-11 rounded-md border border-zinc-500 bg-zinc-900 px-3 text-white outline-none transition-colors placeholder:text-zinc-500 focus:border-zinc-300 focus:ring-1 focus:ring-zinc-300">
+    @if (BookForm.cardNumber().touched() && BookForm.cardNumber().invalid()) {
+      @for (error of BookForm.cardNumber().errors(); track $index) {
+        <span class="text-xs text-red-400">{{ error.message }}</span>
+      }
+    }
   </label>
 
   <!-- Title -->
   <label class="flex flex-col gap-2 text-sm text-zinc-200">
-    <span
-        for="title"
-    >Título</span>
+    <span for="title">Título</span>
     <input
-        id="title"
-        placeholder="Ej. Cien años de soledad"
-        type="text"
-        [formField]="BookForm.title"
-        class="h-11 rounded-md border border-zinc-500 bg-zinc-900 px-3 text-white outline-none transition-colors placeholder:text-zinc-500 focus:border-zinc-300 focus:ring-1 focus:ring-zinc-300">
-            @if(BookForm.title().touched() && BookForm.title().invalid()){
-                @for(error of BookForm.title().errors(); track $index) {
-                    <span class="text-xs text-red-400">{{ error.message }}</span>
-                }
-            }
+      id="title"
+      placeholder="Ej. Cien años de soledad"
+      type="text"
+      [formField]="BookForm.title"
+      class="h-11 rounded-md border border-zinc-500 bg-zinc-900 px-3 text-white outline-none transition-colors placeholder:text-zinc-500 focus:border-zinc-300 focus:ring-1 focus:ring-zinc-300">
+    @if (BookForm.title().touched() && BookForm.title().invalid()) {
+      @for (error of BookForm.title().errors(); track $index) {
+        <span class="text-xs text-red-400">{{ error.message }}</span>
+      }
+    }
   </label>
 
   <!-- CallNumber -->
   <label class="flex flex-col gap-2 text-sm text-zinc-200">
-    <span
-        for="call_number"
-    >Signatura Topográfica</span>
+    <span for="call_number">Signatura Topográfica</span>
     <input
-        id="call_number"
-        placeholder="Ej. 869.3/S37/E58/2005R1"
-        type="text"
-        [formField]="BookForm.callNumber"
-        class="h-11 rounded-md border border-zinc-500 bg-zinc-900 px-3 text-white outline-none transition-colors placeholder:text-zinc-500 focus:border-zinc-300 focus:ring-1 focus:ring-zinc-300">
-            @if(BookForm.callNumber().touched() && BookForm.callNumber().invalid()){
-                @for(error of BookForm.callNumber().errors(); track $index) {
-                    <span class="text-xs text-red-400">{{ error.message }}</span>
-                }
-            }
+      id="call_number"
+      placeholder="Ej. 869.3/S37/E58/2005R1"
+      type="text"
+      [formField]="BookForm.callNumber"
+      class="h-11 rounded-md border border-zinc-500 bg-zinc-900 px-3 text-white outline-none transition-colors placeholder:text-zinc-500 focus:border-zinc-300 focus:ring-1 focus:ring-zinc-300">
+    @if (BookForm.callNumber().touched() && BookForm.callNumber().invalid()) {
+      @for (error of BookForm.callNumber().errors(); track $index) {
+        <span class="text-xs text-red-400">{{ error.message }}</span>
+      }
+    }
   </label>
 
-  <!-- Autors -->
+  <!-- Authors -->
   <label class="flex flex-col gap-2 text-sm text-zinc-200">
     <span>Autor</span>
     <register-book-form-author
-        [authorField]="BookForm.author"
-        (onAdd)="onAddAuthor()"
-         (onRemove)="onRemoveAuthor($event)"    />
+      [authorField]="BookForm.author"
+      (onAdd)="onAddAuthor()"
+      (onRemove)="onRemoveAuthor($event)" />
+    @if (BookForm.author().touched() && BookForm.author().invalid()) {
+      @for (error of BookForm.author().errors(); track $index) {
+        <span class="text-xs text-red-400">{{ error.message }}</span>
+      }
+    }
   </label>
 
-  <!-- DeweyCategoy -->
-  <label class="flex flex-col gap-2 text-sm text-zinc-200 ">
+  <!-- DeweyCategory -->
+  <label class="flex flex-col gap-2 text-sm text-zinc-200">
     <span for="deweyCategory">Categoría Dewey</span>
     <select
-        id="deweyCategory"
-        [formField]="BookForm.deweyCategory"
-        class="h-11 cursor-pointer rounded-md border border-zinc-500 bg-zinc-900 px-3 text-black outline-none transition-colors focus:border-zinc-300 focus:ring-1 focus:ring-zinc-300">
-            <option value="" class="bg-zinc-900 text-zinc-500">---</option>
-        @for(category of categories; track category) {
-            <option
-                [value]="category.code"
-                class="bg-zinc-900 text-white"
-            >{{category.code+'-'+category.name }}</option>
-        }
+      id="deweyCategory"
+      [formField]="BookForm.deweyCategory"
+      class="h-11 cursor-pointer rounded-md border border-zinc-500 bg-zinc-900 px-3 text-black outline-none transition-colors focus:border-zinc-300 focus:ring-1 focus:ring-zinc-300">
+      <option value="" class="bg-zinc-900 text-zinc-500">---</option>
+      @for (category of categories; track category) {
+        <option
+          [value]="category.code"
+          class="bg-zinc-900 text-white">
+          {{ category.code + '-' + category.name }}
+        </option>
+      }
     </select>
-            @if(BookForm.deweyCategory().touched() && BookForm.deweyCategory().invalid()){
-                @for(error of BookForm.deweyCategory().errors(); track $index) {
-                    <span class="text-xs text-red-400">{{ error.message }}</span>
-                }
-            }
+    @if (BookForm.deweyCategory().touched() && BookForm.deweyCategory().invalid()) {
+      @for (error of BookForm.deweyCategory().errors(); track $index) {
+        <span class="text-xs text-red-400">{{ error.message }}</span>
+      }
+    }
   </label>
 
   <!-- Observations -->
   <label class="flex flex-col gap-2 text-sm text-zinc-200">
-    <span
-        for="observations"
-    >Observaciones</span>
+    <span for="observations">Observaciones</span>
     <textarea
-        id="observations"
-        placeholder="Agrega observaciones del libro"
-        rows="2"
-        [formField]="BookForm.observations"
-        class="min-h-20 resize-none rounded-md border border-zinc-500 bg-zinc-900 px-3 py-2 text-white outline-none transition-colors placeholder:text-zinc-500 focus:border-zinc-300 focus:ring-1 focus:ring-zinc-300"></textarea>
-            @if(BookForm.observations().touched() && BookForm.observations().invalid()){
-                @for(error of BookForm.observations().errors(); track $index) {
-                    <span class="text-xs text-red-400">{{ error.message }}</span>
-                }
-            }
+      id="observations"
+      placeholder="Agrega observaciones del libro"
+      rows="2"
+      [formField]="BookForm.observations"
+      class="min-h-20 resize-none rounded-md border border-zinc-500 bg-zinc-900 px-3 py-2 text-white outline-none transition-colors placeholder:text-zinc-500 focus:border-zinc-300 focus:ring-1 focus:ring-zinc-300"></textarea>
+    @if (BookForm.observations().touched() && BookForm.observations().invalid()) {
+      @for (error of BookForm.observations().errors(); track $index) {
+        <span class="text-xs text-red-400">{{ error.message }}</span>
+      }
+    }
   </label>
 
+  <!-- Volume and copies -->
   <register-form-volume-copie
     [volume]="BookForm.volume"
-    [copies]="BookForm.copies"
-  />
+    [copies]="BookForm.copies" />
 
-
-  <div class="flex flex-col gap-4 md:justify-end md:items-end">
-    <!-- @if (error()) {
+  <!-- Actions and feedback -->
+  <div class="flex flex-col gap-4 md:col-span-2 md:justify-end md:items-end">
+    @if (error()) {
       <p class="w-full rounded-md border border-red-500 bg-red-900/40 px-3 py-2 text-sm text-red-200 md:w-auto">
         {{ error() }}
       </p>
@@ -120,19 +118,30 @@
 
     @if (success()) {
       <p class="w-full rounded-md border border-emerald-500 bg-emerald-900/40 px-3 py-2 text-sm text-emerald-200 md:w-auto">
-        Libro registrado correctamente.
+        {{ successMessage() || (isEditMode() ? 'Libro editado correctamente.' : 'Libro registrado correctamente.') }}
       </p>
-    } -->
+    }
 
-    <button
+    <div class="flex w-full justify-end gap-4 sm:w-auto">
+      @if (showCancel()) {
+        <button
+          type="button"
+          (click)="onCancel()"
+          class="h-11 w-full cursor-pointer rounded-md border border-red-400 px-8 text-sm text-red-400 transition-colors hover:bg-red-400/10 sm:w-auto">
+          Cancelar
+        </button>
+      }
+
+      <button
         type="submit"
-        [disabled]="BookForm().submitting()"
+        [disabled]="BookForm().submitting() || loading()"
         class="h-11 w-full cursor-pointer rounded-md border border-zinc-400 bg-zinc-800 px-8 text-sm text-zinc-100 disabled:cursor-not-allowed sm:w-auto">
-            @if(BookForm().submitting()){
-              Agregando...
-            }@else{
-              Agregar
-            }
-    </button>
+        @if (BookForm().submitting() || loading()) {
+          {{ submittingLabel() || (isEditMode() ? 'Editando...' : 'Agregando...') }}
+        } @else {
+          {{ submitLabel() || (isEditMode() ? 'Aceptar' : 'Agregar') }}
+        }
+      </button>
+    </div>
   </div>
 </form>

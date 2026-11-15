@@ -1,9 +1,13 @@
 <div class="min-h-0 px-4 py-6 text-white sm:px-8 lg:px-12">
   <section class="mx-auto max-w-6xl">
-
     <div class="rounded-2xl bg-[#121212] px-5 py-7 sm:px-10">
-        <register-book-form-component />
+      <register-book-form-component
+        [loading]="loading()"
+        [error]="error()"
+        [success]="success()"
+        [successMessage]="'Libro registrado correctamente.'"
+        (formSubmit)="onRegister($event)"
+      />
     </div>
-
   </section>
 </div>
