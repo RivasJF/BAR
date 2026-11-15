@@ -1,6 +1,6 @@
 import { Service, signal } from '@angular/core';
 import { applyEach, email, form, max, maxLength, min, minLength, pattern, required, SchemaPathTree } from '@angular/forms/signals';
-import { DEWEY_CATEGORIES } from '../../../model/deweyCategory.model';
+import { DEWEY_CATEGORIES } from '../../model/deweyCategory.model';
 
 
 export interface RegisterBookForm {

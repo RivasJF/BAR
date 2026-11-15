@@ -1,7 +1,7 @@
 import { Component, inject, input, output, signal } from '@angular/core';
 import { FieldTree, FormField } from '@angular/forms/signals';
-import { Author } from '../../../../model/author/author.model';
-import { RegisterService } from '../../../register.service';
+import { RegisterService } from '../../../register/register.service';
+import { Author } from '../../../model/author/author.model';
 
 @Component({
   imports: [FormField],

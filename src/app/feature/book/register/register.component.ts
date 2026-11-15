@@ -1,9 +1,8 @@
 import { Component} from '@angular/core';
-import { RegisterHistorialComponent } from './component/register-historial/register-historial.component';
-import { RegisterBookFormComponent } from './component/register-form/register-book-form.component';
+import { RegisterBookFormComponent } from '../component/form-book/register-book-form.component';
 
 @Component({
-  imports: [RegisterHistorialComponent, RegisterBookFormComponent],
+  imports: [ RegisterBookFormComponent],
   selector: 'register',
   templateUrl: './register.component.html',
   host: {

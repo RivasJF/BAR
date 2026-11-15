@@ -1,13 +1,12 @@
 import { Component, inject } from '@angular/core';
-import { RegisterBookService } from './register-book-form.service';
 import { FormField, FormRoot } from '@angular/forms/signals';
-import { RegisterBookFormAuthorComponent } from './register-form-author/register-book-form-author.component';
-import { RegisterFormVolumeCopieComponent } from './register-form-volume-copie/register-form-volume-copie.component';
-
+import { RegisterBookFormAuthorComponent } from './form-list-author/register-book-form-author.component';
+import { RegisterFormVolumeCopieComponent } from './form-volume-copie/register-form-volume-copie.component';
+import { RegisterBookService } from './register-book-form.service';
 @Component({
   imports: [FormField, FormRoot, RegisterBookFormAuthorComponent, RegisterFormVolumeCopieComponent],
 	selector: 'register-book-form-component',
-	templateUrl: 'register-book-form.component.html'
+	templateUrl: './book-form.component.html'
 })
 export class RegisterBookFormComponent {
   private readonly _registerBookService = inject(RegisterBookService);
