@@ -32,10 +32,10 @@ export class MainLayout {
     },
     {
       name: "Export-Import",
-      route: "/books/panel",
+      route: "/books/transfer",
       icon: "file_export",
-      label: "Export-Import",
-      color: "text-purple-800",
+      label: "Backup",
+      color: "text-purple-300",
     },
   ];
 }

@@ -14,6 +14,10 @@ export const routes: Routes = [{
     {
       path: 'register',
       loadComponent: () => import('./feature/book/register/register.component').then(m => m.Register)
+    },
+    {
+      path: 'transfer',
+      loadComponent: () => import('./feature/data-transfer/data-transfer.component').then(m => m.DataTransferComponent)
     }
   ]
 }

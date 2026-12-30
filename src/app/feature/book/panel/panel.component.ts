@@ -21,6 +21,8 @@ export class Panel {
   private readonly panelService = inject(PanelService);
   selectedBook: Book | null = null;
   editingBook: Book | null = null;
+  private currentBooksRequest: () => Promise<Book[]> = () =>
+    this.panelService.fetchAllBooks();
 
   onBookSelected(book: Book) {
     this.selectedBook =
@@ -44,10 +46,26 @@ export class Panel {
 
   onSearch(criteria: { field: string; value: string }): void {
     const field = criteria.field as BookSearchField;
-    this.panelContent?.loadBooks(this.panelService.fetchBookBy(field, criteria.value));
+    this.currentBooksRequest = () =>
+      this.panelService.fetchBookBy(field, criteria.value);
+    this.refreshBooks();
   }
 
   onAdvancedSearch(criteria: AdvancedSearchCriteria): void {
-    this.panelContent?.loadBooks(this.panelService.fetchBooksByAdvanced(criteria));
+    this.currentBooksRequest = () =>
+      this.panelService.fetchBooksByAdvanced(criteria);
+    this.refreshBooks();
+  }
+
+  onBookSaved(): void {
+    this.refreshBooks();
+  }
+
+  onBookDeleted(): void {
+    this.refreshBooks();
+  }
+
+  private refreshBooks(): void {
+    this.panelContent?.loadBooks(this.currentBooksRequest());
   }
 }

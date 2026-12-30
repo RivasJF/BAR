@@ -16,6 +16,7 @@
                 [book]="selectedBook"
                 (edit)="onEditBook($event)"
                 (close)="onCloseDetails()"
+                (deleted)="onBookDeleted()"
             />
         }
 
@@ -23,6 +24,7 @@
             <edit-book-component
                 [book]="editingBook"
                 (close)="onCloseEdit()"
+                (saved)="onBookSaved()"
             />
         }
 </section>

@@ -5,7 +5,7 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
     template: `
     <button
       type="button"
-      class="flex h-8 w-8 items-center justify-center rounded-sm border text-4xl font-light text-red-500 transition-all duration-200 hover:scale-110 hover:bg-red-500 hover:text-white hover:shadow-lg hover:shadow-red-400/30 active:scale-95"
+      class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-red-400 text-4xl font-light text-red-400 transition-colors duration-300 hover:bg-red-400 hover:text-zinc-900"
       aria-label="Cerrar detalles"
       (click)="onClose()"
     >

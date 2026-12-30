@@ -25,6 +25,7 @@ import { BookFormOutput } from '../component/form-book/register-book-form.servic
 export class EditBookComponent {
   @Input({ required: true }) book!: Book;
   @Output() close = new EventEmitter<void>();
+  @Output() saved = new EventEmitter<void>();
 
   private editBookService = inject(EditBookService);
 
@@ -44,6 +45,7 @@ export class EditBookComponent {
     try {
       await this.editBookService.editBook(this.book, output);
       this.success.set(true);
+      this.saved.emit();
     } catch (error) {
       this.error.set(this.resolveErrorMessage(error));
     } finally {

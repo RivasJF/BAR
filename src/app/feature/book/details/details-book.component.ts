@@ -17,6 +17,7 @@ export class DetailsBookComponent {
   @Input({ required: true }) book!: Book;
   @Output() close = new EventEmitter<void>();
   @Output() edit = new EventEmitter<Book>();
+  @Output() deleted = new EventEmitter<void>();
 
   private deleteBookService = inject(DeleteBookService);
 
@@ -38,6 +39,7 @@ export class DetailsBookComponent {
     try {
       await this.deleteBookService.deleteBook(this.book);
       this.success.set(true);
+      this.deleted.emit();
     } catch (error) {
       if (error instanceof PersistenceError) {
         console.error(error.cause);
