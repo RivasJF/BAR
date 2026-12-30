@@ -35,7 +35,7 @@ export class MainLayout {
       route: "/books/transfer",
       icon: "file_export",
       label: "Backup",
-      color: "text-purple-300",
+      color: "text-purple-500",
     },
   ];
 }
